@@ -533,7 +533,7 @@ position = Vector2(31, 15)
 sprite_frames = SubResource("SpriteFrames_5yh34")
 animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.7614693
+frame_progress = 0.4300272
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1316682294]
 
