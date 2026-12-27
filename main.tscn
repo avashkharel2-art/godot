@@ -523,7 +523,7 @@ animations = [{
 size = Vector2(14, 13)
 
 [node name="Node2D" type="Node2D" unique_id=1244461147]
-position = Vector2(-52.999992, 37.000004)
+position = Vector2(-64, 31.000004)
 scale = Vector2(5, 5)
 script = ExtResource("1_dg77c")
 metadata/_edit_group_ = true
@@ -531,7 +531,7 @@ metadata/_edit_group_ = true
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1366066929]
 position = Vector2(31, 15)
 sprite_frames = SubResource("SpriteFrames_5yh34")
-animation = &"Stop"
+animation = &"Cuddle"
 autoplay = "Idle"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1316682294]
