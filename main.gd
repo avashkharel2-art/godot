@@ -82,9 +82,6 @@ func maybe_idle():
 		speed = 0
 		animated_sprite_2d.play("Idle")
 
-
-
-
 func _on_menu_selected(id):
 	var action = actions[id]
 
