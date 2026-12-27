@@ -1,6 +1,6 @@
 extends Node2D
 
-var speed = 300
+var speed = 200
 var direction = Vector2(1, 0)
 var screen_size = Vector2()
 var window_size = Vector2()
@@ -8,6 +8,8 @@ var idle_timer = 0.0
 var is_idling = false
 var is_dragging = false
 var drag_offset = Vector2()
+var menu = PopupMenu.new()
+var actions = ["Sleep", "Cuddle", "Drown", "Idle", "Jump", "Sit", "Sit_Again", "Stop", "Walk_Right", "Stand", "Stretch"]
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var area = $Area2D
@@ -19,6 +21,14 @@ func _ready():
 	animated_sprite_2d.play("Walk_Right")
 	area.input_event.connect(_on_area_input)
 
+	get_viewport().gui_embed_subwindows = false
+	var holder = Node.new()  # a plain Node has no scale
+	add_child(holder)
+	holder.add_child(menu)
+	for action in actions:
+		menu.add_item(action)
+	menu.id_pressed.connect(_on_menu_selected)
+
 
 func _on_area_input(_viewport, event, _shape_idx):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
@@ -29,6 +39,9 @@ func _on_area_input(_viewport, event, _shape_idx):
 			drag_offset = mouse_pos - win_pos
 		else:
 			is_dragging = false
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
+		menu.position = DisplayServer.mouse_get_position()
+		menu.popup()
 
 
 func _physics_process(delta: float) -> void:
@@ -41,7 +54,7 @@ func _physics_process(delta: float) -> void:
 		idle_timer -= delta
 		if idle_timer <= 0:
 			is_idling = false
-			speed = 300
+			speed = 200
 			animated_sprite_2d.play("Walk_Right")
 		return
 
@@ -68,3 +81,30 @@ func maybe_idle():
 		idle_timer = randf_range(1.0, 3.0)
 		speed = 0
 		animated_sprite_2d.play("Idle")
+
+
+
+
+func _on_menu_selected(id):
+	var action = actions[id]
+
+	if action == "Walk_Right":
+		direction.x = 1
+		animated_sprite_2d.flip_h = false
+		is_idling = false
+		speed = 200
+		animated_sprite_2d.play(action)
+		return
+
+	is_idling = true
+	speed = 0
+
+	if action in ["Sleep", "Sit", "Sit_Again", "Stop", "Stand"]:
+		idle_timer = INF
+	else:
+		idle_timer = 3.0
+
+	if action == "Stop" and not animated_sprite_2d.sprite_frames.has_animation("Stop"):
+		animated_sprite_2d.play("Idle")
+	else:
+		animated_sprite_2d.play(action)
